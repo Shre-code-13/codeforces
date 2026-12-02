@@ -1,0 +1,19 @@
+import java.util.Scanner;
+public class string {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        String s = sc.nextLine();
+        StringBuilder ans = new StringBuilder();
+
+        for(String word: s.split(" ", -1)){
+            ans.append(new StringBuilder(word).reverse().append(" "));
+
+        }
+        System.out.print(ans.substring(0,ans.length()-1));
+
+
+
+        }
+    }
+ 
