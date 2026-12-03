@@ -1,0 +1,54 @@
+import java.util.*;
+
+public class string {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        char[] q = sc.next().toCharArray();
+
+        int head = 0, tail = 0, size = n;
+        int score = 0;
+
+        while (size > 0) {
+            char c = q[head];
+            head = (head + 1) % n;
+            size--;
+
+            if (c == 'V') score += 5;
+            else if (c == 'W') score += 2;
+
+            else if (c == 'X') {
+                if (size > 0) {
+                    head = (head + 1) % n;
+                    size--;
+                }
+            }
+
+            else if (c == 'Y') {
+                if (size > 0) {
+                    char next = q[head];
+                    head = (head + 1) % n;
+                    size--;
+                    q[tail] = next;
+                    tail = (tail + 1) % n;
+                    size++;
+                }
+            }
+
+            else if (c == 'Z' && size > 0) {
+                char next = q[head];
+                if (next == 'V') {
+                    score /= 5;
+                    head = (head + 1) % n;
+                    size--;
+                } else if (next == 'W') {
+                    score /= 2;
+                    head = (head + 1) % n;
+                    size--;
+                }
+            }
+        }
+
+        System.out.println(score);
+    }
+}
