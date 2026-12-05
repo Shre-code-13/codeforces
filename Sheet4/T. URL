@@ -1,0 +1,10 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        String s = new Scanner(System.in).next();
+        for (String p : s.split("\\?")[1].split("&")) {
+            System.out.println(p.replace("=", ": "));
+        }
+    }
+}
