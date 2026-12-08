@@ -1,0 +1,22 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int q = sc.nextInt();
+        String s = sc.next();
+
+        String key = "PgEfTYaWGHjDAmxQqFLRpCJBownyUKZXkbvzIdshurMilNSVOtec#@_!=.+-*/";
+        String orig = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+
+        StringBuilder res = new StringBuilder();
+        for (char c : s.toCharArray()) {
+            if (q == 1)
+                res.append(key.charAt(orig.indexOf(c)));
+            else
+                res.append(orig.charAt(key.indexOf(c)));
+        }
+
+        System.out.println(res);
+    }
+}
