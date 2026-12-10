@@ -1,0 +1,50 @@
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        char[] s = sc.next().toCharArray();
+        long[] a = new long[26];
+
+        for (int i = 0; i < 26; i++)
+            a[i] = sc.nextLong();
+
+        int n = s.length;
+
+        for (int i = 0; i < n; ) {
+            if (s[i] != '?') {
+                i++;
+                continue;
+            }
+
+            int l = i;
+            while (i < n && s[i] == '?') i++;
+            int r = i - 1, best = 0;
+            long min = Long.MAX_VALUE;
+
+            for (int j = 0; j < 26; j++) {
+                long cost = 0;
+
+                if (l > 0)
+                    cost += Math.abs(a[s[l-1]-'a'] - a[j]);
+                if (i < n)
+                    cost += Math.abs(a[s[i]-'a'] - a[j]);
+
+                if (cost < min) {
+                    min = cost;
+                    best = j;
+                }
+            }
+
+            for (int j = l; j <= r; j++)
+                s[j] = (char)('a' + best);
+        }
+
+        long ans = 0;
+        for (int i = 1; i < n; i++)
+            ans += Math.abs(a[s[i]-'a'] - a[s[i-1]-'a']);
+
+        System.out.println(ans);
+        System.out.println(new String(s));
+    }
+}
