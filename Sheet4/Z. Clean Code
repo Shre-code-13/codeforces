@@ -1,0 +1,53 @@
+import java.io.*;
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+        String s = new String(System.in.readAllBytes()).replace("\r", "");
+        int n = s.length();
+        StringBuilder sb = new StringBuilder();
+
+        int i = 0;
+        while (i < n) {
+            char c = s.charAt(i);
+
+            // string or char literal: copy as is
+            if (c == '"' || c == '\'') {
+                sb.append(c);
+                i++;
+                while (i < n) {
+                    char d = s.charAt(i);
+                    sb.append(d);
+                    i++;
+                    if (d == '\\' && i < n) {
+                        sb.append(s.charAt(i));
+                        i++;
+                    } else if (d == c || d == '\n') {
+                        break;
+                    }
+                }
+            }
+            // single line comment
+            else if (c == '/' && i + 1 < n && s.charAt(i + 1) == '/') {
+                while (i < n && s.charAt(i) != '\n') i++;
+            }
+            // block comment
+            else if (c == '/' && i + 1 < n && s.charAt(i + 1) == '*') {
+                i += 2;
+                while (i < n && !(s.charAt(i) == '*' && i + 1 < n && s.charAt(i + 1) == '/')) i++;
+                i += 2;
+            }
+            else {
+                sb.append(c);
+                i++;
+            }
+        }
+
+        StringBuilder out = new StringBuilder();
+        for (String line : sb.toString().split("\n", -1)) {
+            if (!line.isBlank()) {
+                out.append(line).append("\n");
+            }
+        }
+        System.out.print(out);
+    }
+}
