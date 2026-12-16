@@ -1,0 +1,54 @@
+import java.io.BufferedInputStream;
+import java.io.IOException;
+ 
+public class Main {
+    private static long nextLong() throws IOException {
+        BufferedInputStream in = new BufferedInputStream(System.in);
+        long value = 0;
+        int ch;
+ 
+        do {
+            ch = in.read();
+        } while (ch <= ' ' && ch != -1);
+ 
+        while (ch >= '0' && ch <= '9') {
+            value = value * 10 + (ch - '0');
+            ch = in.read();
+        }
+ 
+        return value;
+    }
+ 
+    private static boolean fits(long n, long k) {
+        // k * (k + 1) / 2 <= n, arranged to avoid overflow.
+        long a = k;
+        long b = k + 1;
+ 
+        if (a % 2 == 0) {
+            a /= 2;
+        } else {
+            b /= 2;
+        }
+ 
+        return a == 0 || b <= n / a;
+    }
+ 
+    public static void main(String[] args) throws IOException {
+        long n = nextLong();
+ 
+        long low = 0;
+        long high = 4_294_967_295L;
+ 
+        while (low < high) {
+            long mid = low + (high - low + 1) / 2;
+ 
+            if (fits(n, mid)) {
+                low = mid;
+            } else {
+                high = mid - 1;
+            }
+        }
+ 
+        System.out.println(low);
+    }
+}
