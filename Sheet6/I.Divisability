@@ -1,0 +1,27 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        long a = sc.nextLong();
+        long b = sc.nextLong();
+        long x = sc.nextLong();
+
+        long low = Math.min(a, b);
+        long high = Math.max(a, b);
+
+        long first = ((low + x - 1) / x) * x;
+        long last = (high / x) * x;
+
+        if (first > last) {
+            System.out.println(0);
+            return;
+        }
+
+        long count = (last - first) / x + 1;
+        long sum = count * (first + last) / 2;
+
+        System.out.println(sum);
+    }
+}
