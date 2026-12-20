@@ -1,0 +1,41 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+
+        StringBuilder result = new StringBuilder();
+
+        for (int p = 2; (long) p * p <= n; p++) {
+            if (n % p == 0) {
+                int exponent = 0;
+
+                while (n % p == 0) {
+                    n /= p;
+                    exponent++;
+                }
+
+                if (result.length() > 0) {
+                    result.append('*');
+                }
+                result.append('(')
+                      .append(p)
+                      .append('^')
+                      .append(exponent)
+                      .append(')');
+            }
+        }
+
+        if (n > 1) {
+            if (result.length() > 0) {
+                result.append('*');
+            }
+            result.append('(')
+                  .append(n)
+                  .append("^1)");
+        }
+
+        System.out.println(result);
+    }
+}
