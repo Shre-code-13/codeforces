@@ -1,0 +1,24 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        long x = sc.nextLong();
+        long y = sc.nextLong();
+        long r = sc.nextLong();
+        int n = sc.nextInt();
+
+        for (int i = 0; i < n; i++) {
+            long dx = sc.nextLong() - x;
+            long dy = sc.nextLong() - y;
+
+            if (dx * dx + dy * dy <= r * r) {
+                System.out.println("YES");
+            } else {
+                System.out.println("NO");
+            }
+        }
+
+        sc.close();
+    }
+}
