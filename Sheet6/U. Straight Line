@@ -1,0 +1,16 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        long x1 = sc.nextLong(), y1 = sc.nextLong();
+        long x2 = sc.nextLong(), y2 = sc.nextLong();
+        long x3 = sc.nextLong(), y3 = sc.nextLong();
+
+        long left = (x2 - x1) * (y3 - y1);
+        long right = (y2 - y1) * (x3 - x1);
+
+        System.out.println(left == right ? "YES" : "NO");
+    }
+}
